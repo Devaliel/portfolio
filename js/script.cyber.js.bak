@@ -1,0 +1,237 @@
+/* ============================================================
+   darkzill portfolio — interactions
+   ============================================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* ---------- Year in footer ---------- */
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Navbar: scrolled state ---------- */
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = document.getElementById("navToggle");
+  const links = document.getElementById("navLinks");
+  const closeMenu = () => {
+    links.classList.remove("open");
+    toggle.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+  /* ---------- Hero typing effect ---------- */
+  const typed = document.getElementById("typed");
+  const roles = [
+    "Fullstack Developer",
+    "Backend Engineer · Spring Boot",
+    "Database Designer",
+    "Network & Security Engineer",
+  ];
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (typed && !prefersReduced) {
+    let r = 0, c = 0, deleting = false;
+    const tick = () => {
+      const word = roles[r];
+      typed.textContent = word.slice(0, c);
+      if (!deleting) {
+        if (c < word.length) { c++; setTimeout(tick, 70); }
+        else { deleting = true; setTimeout(tick, 1600); }
+      } else {
+        if (c > 0) { c--; setTimeout(tick, 35); }
+        else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 350); }
+      }
+    };
+    tick();
+  } else if (typed) {
+    typed.textContent = roles[0];
+  }
+
+  /* ---------- Projects data ---------- */
+  const projects = [
+    {
+      name: "beckend-web-ygo-mdo",
+      desc: "Backend for a Yu-Gi-Oh themed web app, built in Java.",
+      tags: ["Java", "REST API"],
+      repo: "https://github.com/Devaliel/beckend-web-ygo-mdo",
+      year: 2025,
+    },
+    {
+      name: "RSUD Attendance App",
+      desc: "Staff attendance application for RSUD Sam Ratulangi.",
+      tags: ["JavaScript", "Web App"],
+      repo: "https://github.com/Devaliel/AplikasiAbsensiRSUDSAMRAT",
+      year: 2024,
+    },
+    {
+      name: "PoliSpringBeckend",
+      desc: "Spring Boot backend service for a polyclinic/health module — REST API and data layer.",
+      tags: ["Java", "Spring Boot"],
+      repo: "https://github.com/Devaliel/PoliSpringBeckend",
+      year: 2023,
+    },
+    {
+      name: "RSUD Procurement System",
+      desc: "Goods & services procurement information system for RSUD Dr. Sam Ratulangi.",
+      tags: ["Java", "System Design"],
+      repo: "https://github.com/Devaliel/SistemInformasiPengadaanRsudSamrat",
+      year: 2023,
+    },
+    {
+      name: "RSUD Procurement — Backend",
+      desc: "Backend service powering the procurement application for RSUD Dr. Sam Ratulangi Tondano.",
+      tags: ["Java", "Backend"],
+      repo: "https://github.com/Devaliel/BeckEndPengadaanTesting",
+      year: 2023,
+    },
+    {
+      name: "RSUD Procurement — Frontend",
+      desc: "Front-end client for the RSUD procurement application.",
+      tags: ["JavaScript", "Frontend"],
+      repo: "https://github.com/Devaliel/FrontEndPengadaanRS-testing",
+      year: 2023,
+    },
+    {
+      name: "RSUD Registration — Frontend",
+      desc: "Front-end for the patient registration system at RSUD Dr. Sam Ratulangi.",
+      tags: ["JavaScript", "Frontend"],
+      repo: "https://github.com/Devaliel/FrontEndPendaftaranTesting",
+      year: 2023,
+    },
+    {
+      name: "RSU Kirana — Web Portal",
+      desc: "Front-end web portal for RSU Kirana hospital.",
+      tags: ["Vue.js", "Frontend"],
+      repo: "https://github.com/Devaliel/FrontEndWeb-RSUKirana",
+      year: 2023,
+    },
+    {
+      name: "Gery Kios (Vue)",
+      desc: "Point-of-sale / kiosk front-end built with Vue. Includes a live deployment.",
+      tags: ["Vue.js", "Frontend"],
+      repo: "https://github.com/Devaliel/vue_gery_kios",
+      demo: "https://vue-gery-kios-4xcu.vercel.app",
+      year: 2023,
+    },
+    {
+      name: "simple_menu_vue",
+      desc: "Lightweight menu component/app built with Vue.",
+      tags: ["Vue.js"],
+      repo: "https://github.com/Devaliel/simple_menu_vue",
+      year: 2023,
+    },
+    {
+      name: "bcp_generator",
+      desc: "Java utility / generator tool.",
+      tags: ["Java", "Tooling"],
+      repo: "https://github.com/Devaliel/bcp_generator",
+      year: 2023,
+    },
+    // TODO: AC workshop ("Bengkel AC") project — add once details are confirmed
+    // { name: "...", desc: "...", tags: [...], repo: "...", year: ... },
+  ];
+
+  const grid = document.getElementById("projectsGrid");
+  if (grid) {
+    const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
+    grid.innerHTML = years
+      .map((year) => {
+        const items = projects.filter((p) => p.year === year);
+        const cards = items
+          .map((p, i) => {
+            const demo = p.demo
+              ? `<a href="${p.demo}" target="_blank" rel="noopener" title="Live demo">⇗ Demo</a>`
+              : "";
+            const tags = p.tags.map((t) => `<span>${t}</span>`).join("");
+            return `
+            <article class="proj reveal" style="--d:${i % 6}">
+              <div class="proj__top">
+                <span class="proj__folder">▤</span>
+                <span class="proj__links">
+                  <a href="${p.repo}" target="_blank" rel="noopener" title="GitHub repo">⌥ Code</a>
+                  ${demo}
+                </span>
+              </div>
+              <h3 class="proj__name">${p.name}</h3>
+              <p class="proj__desc">${p.desc}</p>
+              <div class="proj__tags">${tags}</div>
+            </article>`;
+          })
+          .join("");
+        return `
+        <div class="proj-year">
+          <h3 class="proj-year__label reveal"><span>${year}</span></h3>
+          <div class="projects">${cards}</div>
+        </div>`;
+      })
+      .join("");
+  }
+
+  /* ---------- Scroll reveal (staggered) ---------- */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const d = e.target.style.getPropertyValue("--d") || 0;
+            e.target.style.transitionDelay = `${Math.min(d * 70, 420)}ms`;
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("visible"));
+  }
+
+  /* ---------- Scrollspy: highlight active nav link ---------- */
+  const sections = document.querySelectorAll("main section[id]");
+  const navAnchors = document.querySelectorAll(".nav__links a[href^='#']");
+  if ("IntersectionObserver" in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const link = document.querySelector(`.nav__links a[href="#${e.target.id}"]`);
+          if (!link) return;
+          navAnchors.forEach((a) => a.classList.remove("active"));
+          link.classList.add("active");
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  /* ---------- Subtle cursor-follow glow (desktop, motion-safe) ---------- */
+  const glow = document.querySelector(".bg-glow");
+  if (glow && !prefersReduced && window.matchMedia("(pointer: fine)").matches) {
+    let raf = null;
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          const xPct = (e.clientX / window.innerWidth - 0.5) * 40;
+          const yPct = (e.clientY / window.innerHeight - 0.5) * 40;
+          glow.style.transform = `translate(calc(-50% + ${xPct}px), ${yPct}px)`;
+          raf = null;
+        });
+      },
+      { passive: true }
+    );
+  }
+});

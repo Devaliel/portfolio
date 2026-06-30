@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kennie Mandolang — COMP // darkzill</title>
+  <meta name="description" content="Kennie Mandolang (darkzill) — Fullstack Developer, Database Designer, and Network & Security engineer. An explorable COMP dungeon portfolio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== GAME CANVAS (the dungeon) ===== -->
+  <canvas id="gameCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===== HUD ===== -->
+  <div class="hud" id="hud">
+    <div class="hud__left">
+      <span class="hud__brand">COMP // darkzill</span>
+      <span class="hud__room" id="hudRoom">00 // SUMMONING CHAMBER</span>
+    </div>
+    <div class="hud__right">
+      <canvas id="minimapCanvas" class="hud__minimap" width="120" height="92" aria-hidden="true"></canvas>
+      <div class="hud__buttons">
+        <button id="btnReadMode" class="btn-rpg btn-rpg--sm" aria-pressed="false">📖 READ MODE</button>
+        <button id="btnMute" class="btn-rpg btn-rpg--sm" aria-pressed="false">🔊 SFX ON</button>
+        <button id="btnMenu" class="btn-rpg btn-rpg--sm">☰ MENU (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Interact prompt ===== -->
+  <div class="prompt" id="prompt">
+    <span class="prompt__arrow">▶</span> ENTER to inspect <span class="prompt__label"></span>
+  </div>
+
+  <!-- ===== Mobile D-pad ===== -->
+  <div class="dpad" id="dpad" aria-hidden="false">
+    <button class="dpad__btn dpad__up" data-dir="up" aria-label="Move up">▲</button>
+    <button class="dpad__btn dpad__left" data-dir="left" aria-label="Move left">◀</button>
+    <button class="dpad__btn dpad__right" data-dir="right" aria-label="Move right">▶</button>
+    <button class="dpad__btn dpad__down" data-dir="down" aria-label="Move down">▼</button>
+    <button class="dpad__action" id="dpadAction" aria-label="Interact">●</button>
+  </div>
+
+  <!-- ===== TITLE SCREEN ===== -->
+  <div class="title-screen" id="titleScreen">
+    <div class="title-screen__circle" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="circle-svg">
+        <circle cx="100" cy="100" r="90" class="ring ring--outer" />
+        <circle cx="100" cy="100" r="70" class="ring ring--mid" />
+        <polygon points="100,20 168,150 32,150" class="ring ring--tri" />
+        <circle cx="100" cy="100" r="40" class="ring ring--inner" />
+      </svg>
+    </div>
+    <p class="title-screen__eyebrow">COMP // DEVIL SUMMONER TERMINAL</p>
+    <h1 class="title-screen__name">KENNIE<br />MANDOLANG</h1>
+    <p class="title-screen__subtitle">FULLSTACK ENGINEER · darkzill</p>
+    <button class="title-screen__start" id="titleStart">▶ PRESS START</button>
+    <button class="title-screen__skip" id="titleSkip">or skip to read mode</button>
+    <p class="title-screen__hint">Move: Arrow Keys / WASD · Interact: Enter · Menu: Esc</p>
+  </div>
+
+  <!-- ===== Section panel ===== -->
+  <div class="panel-overlay" id="panelOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="panel">
+      <div class="panel__header">
+        <span class="panel__eyebrow" id="panelEyebrow">01</span>
+        <div class="panel__heading">
+          <h2 id="panelTitle">ANALYSIS</h2>
+          <p id="panelSub">Subject Profile</p>
+        </div>
+        <button class="panel__close" id="panelClose" aria-label="Close">✕</button>
+      </div>
+      <div class="panel__body" id="panelBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== ESC command menu ===== -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="menu-box">
+      <div class="menu-box__header">
+        <span>COMP // NAVIGATION</span>
+        <button class="panel__close" id="menuClose" aria-label="Close menu">✕</button>
+      </div>
+      <ul class="menu-list" id="menuList"></ul>
+    </div>
+  </div>
+
+  <!-- ===== Read mode (full content, accessible path) ===== -->
+  <div class="read-overlay" id="readModeOverlay" aria-hidden="true">
+    <div class="read-overlay__inner">
+      <header class="read-hero">
+        <p class="read-hero__eyebrow">COMP // DEVIL SUMMONER TERMINAL</p>
+        <h1>Kennie Mandolang <span>, S.T</span></h1>
+        <p class="read-hero__role">Fullstack Developer · Database Designer · Network &amp; Security Engineer</p>
+      </header>
+      <div id="readModeContent"></div>
+      <footer class="read-footer">
+        <p>Designed &amp; built by Kennie Mandolang · <span>darkzill</span></p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

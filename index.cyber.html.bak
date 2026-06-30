@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kennie Mandolang — Fullstack Developer & Network Security</title>
+  <meta name="description" content="Kennie Mandolang (darkzill) — Fullstack Developer, Database Designer, and Network & Security engineer based in Manado, Indonesia." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kennie Mandolang — Fullstack Developer & Network Security" />
+  <meta property="og:description" content="Fullstack · Database Design · Network Forensic & Ethical Hacking" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated grid background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__brand">
+        <span class="nav__prompt">&gt;_</span> darkzill
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Awards</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/cv/Kennie-Mandolang-CV.pdf" class="nav__cv" download>Download CV</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="hero__terminal reveal">
+        <div class="hero__bar">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+          <span class="hero__bar-title">kennie@darkzill: ~</span>
+        </div>
+        <div class="hero__body">
+          <p class="hero__line"><span class="prompt">$</span> whoami</p>
+          <h1 class="hero__name">Kennie Mandolang<span class="hero__suffix">, S.T</span></h1>
+          <p class="hero__line"><span class="prompt">$</span> cat role.txt</p>
+          <p class="hero__role">
+            <span id="typed"></span><span class="cursor" aria-hidden="true">█</span>
+          </p>
+          <p class="hero__tagline">
+            Junior Informatics Engineer building backends, designing databases,
+            and securing networks. Based in Manado, Indonesia.
+          </p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a href="#contact" class="btn btn--ghost">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__index">01.</span> About</h2>
+        <div class="about">
+          <div class="about__text reveal">
+            <p>
+              I'm a junior informatics engineer with hands-on experience across the full
+              testing spectrum — performance, functional, integration, system, and user
+              acceptance — plus a strong foundation in network infrastructure modeling and
+              development.
+            </p>
+            <p>
+              Currently I work as an <strong>IT Specialist / DevOps / Programmer</strong> at
+              <strong>RSUD Dr. Sam Ratulangi</strong>, designing and running health information
+              systems, while taking on freelance software projects across mobile, desktop, and web.
+            </p>
+            <p>
+              My background spans three connected worlds — and I bring all of them to every project.
+            </p>
+          </div>
+          <div class="about__cards">
+            <div class="about__card reveal">
+              <h3>&lt;/&gt; Fullstack &amp; Backend</h3>
+              <p>Spring Boot &amp; Java backends, REST APIs, mobile &amp; web apps.</p>
+            </div>
+            <div class="about__card reveal">
+              <h3>🗄 Database Design</h3>
+              <p>Modeling, integration, and secure data management for real systems.</p>
+            </div>
+            <div class="about__card reveal">
+              <h3>🛡 Network &amp; Security</h3>
+              <p>LAN modeling, firewalls, network forensic &amp; ethical hacking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__index">02.</span> Skills</h2>
+        <div class="skills">
+          <div class="skills__group reveal">
+            <h3 class="skills__label">// Backend</h3>
+            <ul class="tags">
+              <li>Java</li><li>Spring Boot</li><li>Python</li><li>REST API</li><li>Data Structures &amp; Algorithms</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="skills__label">// Frontend &amp; Mobile</h3>
+            <ul class="tags">
+              <li>Vue.js</li><li>JavaScript</li><li>Dart</li><li>Flutter</li><li>Adobe XD</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="skills__label">// Database &amp; Design</h3>
+            <ul class="tags">
+              <li>Database Modeling</li><li>SIMRS Khanza</li><li>RAD</li><li>System Architecture</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="skills__label">// DevOps &amp; Tools</h3>
+            <ul class="tags">
+              <li>Docker</li><li>Jenkins</li><li>Kubernetes</li><li>Linux</li><li>Git</li><li>VS Code</li>
+            </ul>
+          </div>
+          <div class="skills__group reveal">
+            <h3 class="skills__label">// Network &amp; Security</h3>
+            <ul class="tags">
+              <li>Cisco Packet Tracer</li><li>MikroTik (MTCNA)</li><li>Network Forensic</li><li>Ethical Hacking</li><li>Firewall</li><li>Microcontroller</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__index">03.</span> Experience</h2>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <span class="tl-date">2022 — Present</span>
+              <h3>IT Specialist / DevOps / Programmer</h3>
+              <p class="tl-org">RSUD Dr. Sam Ratulangi</p>
+              <ul>
+                <li>Designed &amp; implemented a health information system to streamline patient data management.</li>
+                <li>Built custom modules: patient records, lab results, medication &amp; billing integration.</li>
+                <li>Automated build, test &amp; deploy with Jenkins, Docker, and Kubernetes.</li>
+                <li>Configured servers, databases &amp; networking; added monitoring and security controls.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <span class="tl-date">2015 — Present</span>
+              <h3>Software Engineer (Freelance)</h3>
+              <p class="tl-org">Independent</p>
+              <ul>
+                <li>Software design &amp; development across mobile, desktop, and web.</li>
+                <li>Analyzed client software requirements and evaluated hardware/software interfaces.</li>
+                <li>API budgeting and usage control.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <span class="tl-date">2017 — 2019</span>
+              <h3>Network Engineer</h3>
+              <p class="tl-org">PT Tri Sula Jaya Bersama</p>
+              <ul>
+                <li>Software &amp; hardware network integration; LAN &amp; wireless modeling.</li>
+                <li>Bandwidth control, firewall security, diagnosis &amp; troubleshooting.</li>
+                <li>Field coordinator / network model designer for IT infrastructure projects (schools, libraries, BKKBN).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <div class="tl-card">
+              <span class="tl-date">2013 — 2017</span>
+              <h3>Physics Laboratory Assistant</h3>
+              <p class="tl-org">De La Salle Manado</p>
+              <ul>
+                <li>Lab inventory &amp; usage management.</li>
+                <li>Developed lab software for attendance control.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__index">04.</span> Projects</h2>
+        <p class="section__sub">Selected work from <a href="https://github.com/Devaliel" target="_blank" rel="noopener">github.com/Devaliel</a></p>
+
+        <!-- Featured / flagship project -->
+        <article class="featured reveal">
+          <div class="featured__badges">
+            <span class="badge badge--star">★ Flagship Project</span>
+            <span class="badge">v1.0.0</span>
+            <span class="badge badge--muted">🔒 Private Repository</span>
+          </div>
+          <div class="featured__grid">
+            <div class="featured__main">
+              <h3 class="featured__name">TujuhBintang <span>— POS &amp; Workshop Management</span></h3>
+              <p class="featured__desc">
+                A complete point-of-sale and management system for an AC (air-conditioning)
+                workshop — built end-to-end with role-based access control, multi-mechanic
+                work orders, full inventory tracking, and analytics reporting.
+              </p>
+              <ul class="featured__features">
+                <li>Auth &amp; RBAC — 3 roles: Owner, Kasir, Montir</li>
+                <li>Work Order system — multi-mechanic, service catalog + free-form actions</li>
+                <li>POS / Kasir — checkout &amp; transaction flow</li>
+                <li>Inventory — stock, freon tracking, purchase orders with partial receiving &amp; returns, suppliers, stock condition</li>
+                <li>Analytics dashboard + 5-tab reports (sales / inventory / freon / customers / mechanics)</li>
+                <li>Unified customer &amp; vehicle management</li>
+              </ul>
+            </div>
+            <div class="featured__side">
+              <div class="featured__stack">
+                <h4>Stack</h4>
+                <ul class="tags">
+                  <li>Next.js 14</li><li>TypeScript</li><li>Prisma</li><li>MySQL</li><li>RBAC</li>
+                </ul>
+              </div>
+              <div class="featured__brand">
+                <h4>Branding</h4>
+                <p>Custom TujuhBintang identity — teal palette, logo, finalized UI system.</p>
+                <span class="swatch" style="--swatch:#0d9488" title="Teal"></span>
+                <span class="swatch" style="--swatch:#14b8a6" title="Teal light"></span>
+                <span class="swatch" style="--swatch:#0f766e" title="Teal dark"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="projects" id="projectsGrid">
+          <!-- cards injected by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__index">05.</span> Awards &amp; Certifications</h2>
+        <div class="awards">
+          <div class="awards__col reveal">
+            <h3 class="awards__label">🏆 Achievements</h3>
+            <ul class="awards__list">
+              <li><strong>1st Place</strong> — LKS National Networking Competition, Tomohon region (2012)</li>
+              <li><strong>Top 10</strong> — National CTF Ethical Hacking inter-university, Bali (2016)</li>
+              <li><strong>Top 10</strong> — National English Debate, Kopertis XI, Makassar (2014–2015)</li>
+            </ul>
+          </div>
+          <div class="awards__col reveal">
+            <h3 class="awards__label">📜 Certifications &amp; Training</h3>
+            <ul class="awards__list">
+              <li>MikroTik MTCNA — Network Security (2015–2022)</li>
+              <li>Network Forensic &amp; Ethical Hacking — STIKOM Bali (2016)</li>
+              <li>SIMRS Khanza — Database &amp; Security Administrator (2021–2022)</li>
+              <li>Fuzzy Logic Algorithm — De La Salle Manado (2016)</li>
+            </ul>
+          </div>
+          <div class="awards__col reveal">
+            <h3 class="awards__label">🎓 Education</h3>
+            <ul class="awards__list">
+              <li><strong>B.Eng. Informatics Engineering</strong> — De La Salle Catholic University of Manado (2013–2019)</li>
+              <li>Vice President, Student Executive Board (BEM)</li>
+              <li>SMK Kristen 1 Tomohon — Computer &amp; Network Engineering (Honor Roll, 2013)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--alt" id="contact">
+      <div class="container container--narrow">
+        <h2 class="section__title reveal"><span class="section__index">06.</span> Get in Touch</h2>
+        <p class="contact__intro">
+          Open to fullstack, backend, and network/security opportunities — full-time or freelance.
+          Let's build something solid.
+        </p>
+        <div class="contact__grid">
+          <a class="contact__card" href="mailto:Mkennie.10@gmail.com">
+            <span class="contact__ico">✉</span>
+            <span class="contact__k">Email</span>
+            <span class="contact__v">Mkennie.10@gmail.com</span>
+          </a>
+          <a class="contact__card" href="https://wa.me/6281355758016" target="_blank" rel="noopener">
+            <span class="contact__ico">💬</span>
+            <span class="contact__k">WhatsApp</span>
+            <span class="contact__v">+62 813-5575-8016</span>
+          </a>
+          <a class="contact__card" href="https://github.com/Devaliel" target="_blank" rel="noopener">
+            <span class="contact__ico">⌥</span>
+            <span class="contact__k">GitHub</span>
+            <span class="contact__v">github.com/Devaliel</span>
+          </a>
+          <div class="contact__card contact__card--static">
+            <span class="contact__ico">📍</span>
+            <span class="contact__k">Location</span>
+            <span class="contact__v">Manado, Indonesia</span>
+          </div>
+        </div>
+        <a href="assets/cv/Kennie-Mandolang-CV.pdf" class="btn btn--primary btn--lg" download>⬇ Download CV</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by <span class="footer__name">Kennie Mandolang</span> · <span class="footer__alias">darkzill</span></p>
+    <p class="footer__mono">© <span id="year"></span> — coded with vanilla HTML/CSS/JS</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

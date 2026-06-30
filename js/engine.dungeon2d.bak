@@ -1,0 +1,397 @@
+/* ============================================================
+   COMP DUNGEON — game loop / canvas renderer / movement / camera
+   window.COMP.engine: { init(canvas), setPaused, setInteractHandler,
+                          setRoomChangeHandler, teleportTo }
+   ============================================================ */
+(function () {
+  const COMP = (window.COMP = window.COMP || {});
+
+  const PLAYER_RADIUS = 10;
+  const PLAYER_SPEED = 168; // px/sec
+
+  let canvas, ctx;
+  let dpr = Math.max(1, window.devicePixelRatio || 1);
+  let viewW = 0, viewH = 0;
+
+  let paused = false;
+  let lastTime = 0;
+  let raf = null;
+
+  const keys = Object.create(null);
+  const dpadVec = { x: 0, y: 0 };
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let player = { x: 0, y: 0, dir: "down", moving: false };
+  let camera = { x: 0, y: 0 };
+  let nearAltarId = null;
+  let currentRoomId = "hub";
+
+  let interactHandler = null;
+  let roomChangeHandler = null;
+  let footstepAcc = 0;
+
+  // --- ember particles (motion-safe, capped) ---
+  const embers = [];
+  const MAX_EMBERS = prefersReduced ? 0 : 26;
+
+  function spawnEmber() {
+    if (embers.length >= MAX_EMBERS) return;
+    const w = COMP.world;
+    embers.push({
+      x: Math.random() * w.pxWidth,
+      y: Math.random() * w.pxHeight,
+      vy: -8 - Math.random() * 14,
+      vx: (Math.random() - 0.5) * 6,
+      life: 0,
+      maxLife: 3 + Math.random() * 3,
+      size: 1 + Math.random() * 2,
+    });
+  }
+
+  function resize() {
+    if (!canvas) return;
+    viewW = canvas.clientWidth;
+    viewH = canvas.clientHeight;
+    dpr = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
+  }
+
+  function key(e, down) {
+    const k = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d"].includes(k)) {
+      keys[k] = down;
+      e.preventDefault();
+    }
+  }
+
+  function inputVector() {
+    let x = 0, y = 0;
+    if (keys["arrowleft"] || keys["a"]) x -= 1;
+    if (keys["arrowright"] || keys["d"]) x += 1;
+    if (keys["arrowup"] || keys["w"]) y -= 1;
+    if (keys["arrowdown"] || keys["s"]) y += 1;
+    if (dpadVec.x) x += dpadVec.x;
+    if (dpadVec.y) y += dpadVec.y;
+    x = Math.max(-1, Math.min(1, x));
+    y = Math.max(-1, Math.min(1, y));
+    const len = Math.hypot(x, y);
+    if (len > 1) { x /= len; y /= len; }
+    return { x, y };
+  }
+
+  function canStand(px, py) {
+    const w = COMP.world;
+    const r = PLAYER_RADIUS * 0.9;
+    return (
+      !w.isWall(px - r, py - r) &&
+      !w.isWall(px + r, py - r) &&
+      !w.isWall(px - r, py + r) &&
+      !w.isWall(px + r, py + r)
+    );
+  }
+
+  function update(dt) {
+    const w = COMP.world;
+    const v = inputVector();
+    const moving = v.x !== 0 || v.y !== 0;
+    player.moving = moving && !paused;
+
+    if (!paused && moving) {
+      if (Math.abs(v.x) > Math.abs(v.y)) player.dir = v.x > 0 ? "right" : "left";
+      else if (v.y !== 0) player.dir = v.y > 0 ? "down" : "up";
+
+      const nx = player.x + v.x * PLAYER_SPEED * dt;
+      const ny = player.y + v.y * PLAYER_SPEED * dt;
+      if (canStand(nx, player.y)) player.x = nx;
+      if (canStand(player.x, ny)) player.y = ny;
+
+      footstepAcc += dt;
+      if (footstepAcc > 0.32) {
+        footstepAcc = 0;
+        if (COMP.audio) COMP.audio.footstep();
+      }
+    } else {
+      footstepAcc = 0.32;
+    }
+
+    // camera follows, clamped to world bounds
+    const targetCx = player.x - viewW / 2;
+    const targetCy = player.y - viewH / 2;
+    camera.x += (targetCx - camera.x) * Math.min(1, dt * 8);
+    camera.y += (targetCy - camera.y) * Math.min(1, dt * 8);
+    camera.x = Math.max(0, Math.min(w.pxWidth - viewW, camera.x));
+    camera.y = Math.max(0, Math.min(w.pxHeight - viewH, camera.y));
+
+    // nearest altar
+    let nearest = null;
+    let nearestDist = Infinity;
+    w.altars.forEach((a) => {
+      const d = Math.hypot(a.x - player.x, a.y - player.y);
+      if (d < a.radius && d < nearestDist) {
+        nearest = a;
+        nearestDist = d;
+      }
+    });
+    const newNearId = nearest ? nearest.id : null;
+    if (newNearId !== nearAltarId) {
+      nearAltarId = newNearId;
+      if (COMP.ui && COMP.ui.setPrompt) COMP.ui.setPrompt(nearAltarId);
+    }
+
+    // current room (for HUD label) — hub if not within any room's altar zone radius*2.2
+    let roomId = "hub";
+    w.altars.forEach((a) => {
+      const d = Math.hypot(a.x - player.x, a.y - player.y);
+      if (d < a.radius * 2.6) roomId = a.id;
+    });
+    if (roomId !== currentRoomId) {
+      currentRoomId = roomId;
+      if (roomChangeHandler) roomChangeHandler(roomId);
+    }
+
+    // embers
+    if (!prefersReduced) {
+      if (Math.random() < 0.6) spawnEmber();
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const p = embers[i];
+        p.life += dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.life > p.maxLife) embers.splice(i, 1);
+      }
+    }
+  }
+
+  function drawGrid() {
+    const w = COMP.world;
+    const t = w.TILE;
+    const startX = Math.floor(camera.x / t) - 1;
+    const endX = Math.ceil((camera.x + viewW) / t) + 1;
+    const startY = Math.floor(camera.y / t) - 1;
+    const endY = Math.ceil((camera.y + viewH) / t) + 1;
+
+    for (let ty = startY; ty <= endY; ty++) {
+      for (let tx = startX; tx <= endX; tx++) {
+        if (tx < 0 || ty < 0 || tx >= w.cols || ty >= w.rows) continue;
+        const sx = tx * t - camera.x;
+        const sy = ty * t - camera.y;
+        const isWall = w.grid[ty][tx] === 1;
+        if (isWall) {
+          ctx.fillStyle = "#0c0508";
+          ctx.fillRect(sx, sy, t, t);
+          ctx.strokeStyle = "rgba(209,17,37,0.14)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(sx + 0.5, sy + 0.5, t - 1, t - 1);
+        } else {
+          ctx.fillStyle = ((tx + ty) % 2 === 0) ? "#0a070a" : "#0b0810";
+          ctx.fillRect(sx, sy, t, t);
+          if ((tx % 4 === 0) && (ty % 4 === 0)) {
+            ctx.strokeStyle = "rgba(209,17,37,0.06)";
+            ctx.beginPath();
+            ctx.arc(sx + t / 2, sy + t / 2, t * 0.7, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+  }
+
+  function drawAltar(a, t) {
+    const sx = a.x - camera.x;
+    const sy = a.y - camera.y;
+    if (sx < -80 || sx > viewW + 80 || sy < -80 || sy > viewH + 80) return;
+
+    const pulse = prefersReduced ? 1 : 0.85 + Math.sin(t / 320 + a.x) * 0.15;
+    const glow = ctx.createRadialGradient(sx, sy, 4, sx, sy, 60 * pulse);
+    glow.addColorStop(0, "rgba(209,17,37,0.55)");
+    glow.addColorStop(1, "rgba(209,17,37,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(sx - 70, sy - 70, 140, 140);
+
+    // pentagram-ish glyph
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(prefersReduced ? 0 : t / 4000);
+    ctx.strokeStyle = nearAltarId === a.id ? "#ff3b4e" : "rgba(209,17,37,0.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a1 = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+      const a2 = (Math.PI * 2 * ((i + 2) % 5)) / 5 - Math.PI / 2;
+      ctx.moveTo(Math.cos(a1) * 18, Math.sin(a1) * 18);
+      ctx.lineTo(Math.cos(a2) * 18, Math.sin(a2) * 18);
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const sx = player.x - camera.x;
+    const sy = player.y - camera.y;
+    ctx.save();
+    ctx.translate(sx, sy);
+
+    // shadow
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 9, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // cloak/body
+    ctx.fillStyle = "#19151c";
+    ctx.strokeStyle = "#d11125";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.lineTo(9, 9);
+    ctx.lineTo(-9, 9);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // eyes / facing indicator
+    ctx.fillStyle = "#ff3b4e";
+    let ex = 0, ey = -2;
+    if (player.dir === "left") ex = -4;
+    if (player.dir === "right") ex = 4;
+    if (player.dir === "up") ey = -6;
+    if (player.dir === "down") ey = 1;
+    ctx.beginPath();
+    ctx.arc(ex, ey, 2.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawEmbers() {
+    ctx.fillStyle = "#ff5a3c";
+    embers.forEach((p) => {
+      const sx = p.x - camera.x;
+      const sy = p.y - camera.y;
+      if (sx < -10 || sx > viewW + 10 || sy < -10 || sy > viewH + 10) return;
+      const alpha = 1 - p.life / p.maxLife;
+      ctx.globalAlpha = Math.max(0, alpha) * 0.7;
+      ctx.beginPath();
+      ctx.arc(sx, sy, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function drawVignette() {
+    const g = ctx.createRadialGradient(
+      viewW / 2, viewH / 2, viewH * 0.25,
+      viewW / 2, viewH / 2, viewH * 0.75
+    );
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(1, "rgba(0,0,0,0.65)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, viewW, viewH);
+  }
+
+  function render(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, viewW, viewH);
+    ctx.fillStyle = "#050307";
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    drawGrid();
+    COMP.world.altars.forEach((a) => drawAltar(a, t));
+    drawEmbers();
+    drawPlayer();
+    drawVignette();
+  }
+
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    if (!lastTime) lastTime = t;
+    let dt = (t - lastTime) / 1000;
+    lastTime = t;
+    dt = Math.min(dt, 0.05);
+
+    if (!paused) update(dt);
+    if (canvas) render(t);
+  }
+
+  function attemptInteract() {
+    if (paused || !nearAltarId) return;
+    if (interactHandler) interactHandler(nearAltarId);
+  }
+
+  function onKeyDown(e) {
+    if (e.key === "Enter" || e.key === " ") {
+      attemptInteract();
+    }
+    key(e, true);
+  }
+  function onKeyUp(e) {
+    key(e, false);
+  }
+
+  const api = {
+    init(canvasEl) {
+      canvas = canvasEl;
+      ctx = canvas.getContext("2d");
+      resize();
+      window.addEventListener("resize", resize);
+
+      const spawn = COMP.world.spawn;
+      player.x = spawn.x;
+      player.y = spawn.y;
+      camera.x = Math.max(0, Math.min(COMP.world.pxWidth - viewW, player.x - viewW / 2));
+      camera.y = Math.max(0, Math.min(COMP.world.pxHeight - viewH, player.y - viewH / 2));
+
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    setPaused(v) {
+      paused = !!v;
+      if (paused) {
+        Object.keys(keys).forEach((k) => (keys[k] = false));
+        dpadVec.x = 0;
+        dpadVec.y = 0;
+      }
+    },
+    isPaused() {
+      return paused;
+    },
+    setDpad(x, y) {
+      dpadVec.x = x;
+      dpadVec.y = y;
+    },
+    setInteractHandler(fn) {
+      interactHandler = fn;
+    },
+    setRoomChangeHandler(fn) {
+      roomChangeHandler = fn;
+    },
+    teleportTo(roomId) {
+      const w = COMP.world;
+      if (roomId === "hub") {
+        player.x = w.spawn.x;
+        player.y = w.spawn.y;
+        return;
+      }
+      const altar = w.altars.find((a) => a.id === roomId);
+      if (altar) {
+        player.x = altar.x;
+        player.y = altar.y + 50;
+      }
+    },
+    getPlayerPos() {
+      return { x: player.x, y: player.y };
+    },
+    getNearAltar() {
+      return nearAltarId;
+    },
+  };
+
+  COMP.engine = api;
+})();
