@@ -151,22 +151,37 @@
 
   // Demon encounter pool — each tied to a piece of real content.
   // talk = flavor reveal; section = which panel ANALYZE opens.
+  // The summoner (player) — used by the battle system in encounter.js
+  COMP.data.player = {
+    name: "SUMMONER",
+    hp: 44, maxHp: 44,
+    mp: 14, maxMp: 14,
+    atk: 9,
+    skills: [
+      { name: "EXPLOIT", cost: 6, kind: "attack", power: 16,
+        line: "You breach the demon's defenses — critical payload delivered!" },
+      { name: "FIREWALL", cost: 5, kind: "heal", power: 16,
+        line: "You raise a firewall — integrity restored." },
+    ],
+  };
+
+  // hp/atk drive the turn-based battle; TUJUHBINTANG (boss) is the tankiest.
   COMP.data.demons = [
-    { name: "JAVA", epithet: "the Eternal Daemon", glyph: "☕", race: "Tyrant",
+    { name: "JAVA", epithet: "the Eternal Daemon", glyph: "☕", race: "Tyrant", hp: 26, atk: 6,
       talk: "“I have served this summoner since the beginning — Spring Boot rises at my command.”", section: "skills" },
-    { name: "MIKROTIK", epithet: "the Gatekeeper", glyph: "✦", race: "Fallen",
+    { name: "MIKROTIK", epithet: "the Gatekeeper", glyph: "✦", race: "Fallen", hp: 24, atk: 7,
       talk: "“No packet passes without my blessing. MTCNA-certified, firewall-forged.”", section: "skills" },
-    { name: "PYTHON", epithet: "the Serpent of Scripts", glyph: "🐍", race: "Snake",
+    { name: "PYTHON", epithet: "the Serpent of Scripts", glyph: "🐍", race: "Snake", hp: 22, atk: 6,
       talk: "“I coil through automation and data. Speak, and I shall parse.”", section: "skills" },
-    { name: "DOCKER", epithet: "the Vessel Lord", glyph: "❖", race: "Machine",
+    { name: "DOCKER", epithet: "the Vessel Lord", glyph: "❖", race: "Machine", hp: 28, atk: 7,
       talk: "“Within me, every service is contained. Jenkins and Kubernetes are my heralds.”", section: "experience" },
-    { name: "TUJUHBINTANG", epithet: "the Seven-Star Sovereign", glyph: "★", race: "Boss",
+    { name: "TUJUHBINTANG", epithet: "the Seven-Star Sovereign", glyph: "★", race: "Boss", hp: 48, atk: 9,
       talk: "“The strongest demon registered — a full POS & workshop realm. RBAC, work orders, inventory… all bow to me.”", section: "projects" },
-    { name: "KHANZA", epithet: "the Keeper of Records", glyph: "▣", race: "Divine",
+    { name: "KHANZA", epithet: "the Keeper of Records", glyph: "▣", race: "Divine", hp: 26, atk: 6,
       talk: "“Patient records, billing, ledgers — the hospital's memory flows through my database.”", section: "experience" },
-    { name: "CTF", epithet: "the Flag Hunter", glyph: "⚑", race: "Avenger",
+    { name: "CTF", epithet: "the Flag Hunter", glyph: "⚑", race: "Avenger", hp: 20, atk: 8,
       talk: "“Top 10 nationals in ethical hacking. I smell vulnerabilities in the dark.”", section: "awards" },
-    { name: "VUE", epithet: "the Reactive Spirit", glyph: "◈", race: "Fairy",
+    { name: "VUE", epithet: "the Reactive Spirit", glyph: "◈", race: "Fairy", hp: 20, atk: 5,
       talk: "“Frontends bloom where I tread — kiosks, portals, menus, all alive.”", section: "projects" },
   ];
 

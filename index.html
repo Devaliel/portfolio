@@ -94,7 +94,7 @@
     </div>
   </div>
 
-  <!-- ===== Random encounter (demon negotiation) ===== -->
+  <!-- ===== Random encounter (turn-based battle) ===== -->
   <div class="enc-overlay" id="encOverlay" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="enc-box">
       <div class="enc-demon">
@@ -104,10 +104,31 @@
           <p id="encEpithet">the Unknown</p>
           <span class="enc-demon__race" id="encRace">Race</span>
         </div>
+        <div class="enc-hpbar enc-hpbar--demon">
+          <span class="enc-hpbar__label">HP</span>
+          <div class="enc-hpbar__track"><div class="enc-hpbar__fill" id="encDemonHp"></div></div>
+        </div>
       </div>
+
       <p class="enc-dialog" id="encDialog">A demon appears!</p>
+
       <ul class="enc-menu" id="encMenu"></ul>
-      <p class="enc-hint">↑↓ choose · Enter select · Esc / LEAVE to flee</p>
+
+      <div class="enc-player">
+        <span class="enc-player__name">SUMMONER</span>
+        <div class="enc-hpbar">
+          <span class="enc-hpbar__label">HP</span>
+          <div class="enc-hpbar__track"><div class="enc-hpbar__fill enc-hpbar__fill--hp" id="encPlayerHp"></div></div>
+          <span class="enc-hpbar__num" id="encPlayerHpNum">44/44</span>
+        </div>
+        <div class="enc-hpbar">
+          <span class="enc-hpbar__label">MP</span>
+          <div class="enc-hpbar__track"><div class="enc-hpbar__fill enc-hpbar__fill--mp" id="encPlayerMp"></div></div>
+          <span class="enc-hpbar__num" id="encPlayerMpNum">14/14</span>
+        </div>
+      </div>
+
+      <p class="enc-hint">↑↓ choose · Enter select · Esc = RUN</p>
     </div>
   </div>
 

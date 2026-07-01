@@ -532,6 +532,7 @@ a.contract-item:hover { border-color: var(--blood); transform: translateY(-2px);
   padding: 24px;
 }
 .enc-demon { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.enc-demon__id { flex: 1; }
 .enc-demon__glyph {
   font-size: 2.6rem;
   width: 66px; height: 66px;
@@ -575,6 +576,44 @@ a.contract-item:hover { border-color: var(--blood); transform: translateY(-2px);
 .enc-opt.active { background: rgba(209,17,37,0.14); color: #fff; }
 .enc-opt.active .enc-opt__cursor { opacity: 1; }
 .enc-hint { font-family: var(--f-ui); font-size: .68rem; color: var(--ash-dim); letter-spacing: 1px; margin-top: 14px; text-align: center; }
+
+/* ---- battle: HP/MP bars ---- */
+.enc-hpbar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.enc-hpbar--demon { min-width: 130px; flex-direction: column; align-items: stretch; gap: 3px; }
+.enc-hpbar__label { font-family: var(--f-ui); font-size: .6rem; letter-spacing: 1px; color: var(--ash-dim); width: 18px; }
+.enc-hpbar__track {
+  flex: 1;
+  height: 9px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid var(--border-hi);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.enc-hpbar__fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--blood-deep), var(--blood-bright));
+  transition: width .35s var(--ease);
+}
+.enc-hpbar__fill--hp { background: linear-gradient(90deg, #1c7a3a, #37d66a); }
+.enc-hpbar__fill--mp { background: linear-gradient(90deg, #1c4d7a, #37a6d6); }
+.enc-hpbar__num { font-family: var(--f-ui); font-size: .62rem; color: var(--ash); min-width: 40px; text-align: right; }
+
+.enc-player {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.enc-player__name { font-family: var(--f-ui); font-size: .72rem; letter-spacing: 2px; color: var(--bone); }
+
+.enc-box.shake { animation: encShake .3s ease; }
+@keyframes encShake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.enc-opt.disabled { opacity: .4; cursor: not-allowed; }
+.enc-opt__cost { margin-left: auto; font-size: .7rem; color: var(--cyan, #37a6d6); letter-spacing: 0; }
 
 /* ============================================================
    Responsive

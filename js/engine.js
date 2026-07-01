@@ -31,6 +31,11 @@
   let anim = null; // { kind:'move'|'turn', t, dirSign }
   const ANIM_MS = prefersReduced ? 0 : 150;
 
+  // atmosphere
+  let flick = 1;          // torch flicker multiplier
+  const dust = [];        // drifting dust motes {x,y,z,drift}
+  const DUST_N = prefersReduced ? 0 : 34;
+
   let interactHandler = null;
   let roomChangeHandler = null;
   let stepHandler = null;
@@ -368,17 +373,83 @@
     // gate sigil
     drawGate(cx, cy);
 
+    // wall-mounted torches on near side walls (depth cue + warm light)
+    drawWallTorches(cx, cy, dEnd);
+
     ctx.restore();
 
-    // film-grain texture overlay for atmosphere
+    // warm torch/lantern light radiating from the player — the key lift
+    drawTorchLight(cx, cy);
+
+    // drifting dust motes (parallax by depth)
+    drawDust();
+
+    // subtle film-grain (much lighter than before, keeps it readable)
     if (noisePattern) {
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.14;
       ctx.fillStyle = noisePattern;
       ctx.fillRect(0, 0, viewW, viewH);
       ctx.globalAlpha = 1;
     }
 
     drawVignette();
+  }
+
+  function drawTorchLight(cx, cy) {
+    const lx = cx;
+    const ly = cy + viewH * 0.14;
+    const rad = viewH * (0.62 + 0.04 * (flick - 1)) * 1.15;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(lx, ly, 8, lx, ly, rad);
+    g.addColorStop(0, `rgba(255,150,96,${0.34 * flick})`);
+    g.addColorStop(0.4, `rgba(210,90,70,${0.16 * flick})`);
+    g.addColorStop(1, "rgba(120,40,50,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, viewW, viewH);
+    ctx.restore();
+  }
+
+  function drawWallTorches(cx, cy, dEnd) {
+    // place a flame on the nearest side wall (depth 1) if it's solid
+    [-1, 1].forEach((side) => {
+      const cell = cellAt(1, side);
+      if (!COMP.world.isWallTile(cell.tx, cell.ty)) return;
+      const near = sliceDims(0);
+      const far = sliceDims(1);
+      const wx = cx + side * (near.hw + far.hw) / 2;
+      const wy = cy - (near.hh + far.hh) / 2 * 0.35;
+      const s = (near.hh) * 0.16 * flick;
+      // glow pool
+      const glow = ctx.createRadialGradient(wx, wy, 2, wx, wy, s * 6);
+      glow.addColorStop(0, `rgba(255,140,70,${0.5 * flick})`);
+      glow.addColorStop(1, "rgba(255,140,70,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(wx - s * 6, wy - s * 6, s * 12, s * 12);
+      // flame
+      ctx.fillStyle = "#ffb347";
+      ctx.beginPath();
+      ctx.ellipse(wx, wy, s * 0.5, s, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ff5a2c";
+      ctx.beginPath();
+      ctx.ellipse(wx, wy + s * 0.2, s * 0.3, s * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function drawDust() {
+    if (!dust.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    dust.forEach((p) => {
+      const alpha = 0.10 + 0.14 * p.z;
+      ctx.fillStyle = `rgba(255,200,150,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 0.6 + p.z * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
   }
 
   function drawGate(cx, cy) {
@@ -423,13 +494,32 @@
 
   function drawVignette() {
     const g = ctx.createRadialGradient(
-      viewW / 2, viewH / 2, viewH * 0.2,
-      viewW / 2, viewH / 2, viewH * 0.72
+      viewW / 2, viewH / 2, viewH * 0.28,
+      viewW / 2, viewH / 2, viewH * 0.8
     );
     g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(1, "rgba(0,0,0,0.72)");
+    g.addColorStop(1, "rgba(4,2,3,0.5)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, viewW, viewH);
+  }
+
+  function updateDust(dt) {
+    if (DUST_N === 0) return;
+    while (dust.length < DUST_N) {
+      dust.push({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        z: Math.random(),
+        drift: (Math.random() - 0.5) * 8,
+      });
+    }
+    dust.forEach((p) => {
+      p.y += (4 + p.z * 10) * dt;
+      p.x += p.drift * dt;
+      if (p.y > viewH + 4) { p.y = -4; p.x = Math.random() * viewW; }
+      if (p.x < -4) p.x = viewW + 4;
+      if (p.x > viewW + 4) p.x = -4;
+    });
   }
 
   /* ---------------- loop ---------------- */
@@ -443,6 +533,9 @@
       anim.t += ANIM_MS > 0 ? dt / ANIM_MS : 1;
       if (anim.t >= 1) anim = null;
     }
+    // torch flicker (steady when reduced-motion)
+    flick = prefersReduced ? 1 : 0.9 + Math.sin(t / 90) * 0.05 + Math.random() * 0.05;
+    updateDust(Math.min(dt, 50) / 1000);
     if (canvas) render();
   }
 

@@ -1,8 +1,10 @@
 # Kennie Mandolang — Portfolio: "COMP DUNGEON" (darkzill)
 
 An interactive portfolio styled as a **Shin Megami Tensei–inspired first-person dungeon crawler**.
-Walk a grid-based occult dungeon, inspect "section gates" to read content, and trigger
-**demon-negotiation random encounters**. Built with plain **HTML + Canvas + vanilla JS** — no build, no framework.
+Walk a grid-based occult dungeon lit by torchlight, inspect "section gates" to read content, and
+fight **turn-based demon battles** to recruit demons and unlock sections. Built with plain
+**HTML + Canvas + vanilla JS** — no build, no framework, no external audio/image assets
+(all SFX and BGM are synthesized in the browser via Web Audio).
 
 ## Controls
 
@@ -13,13 +15,16 @@ Walk a grid-based occult dungeon, inspect "section gates" to read content, and t
 | Inspect gate | `Enter` / `Space` | ● |
 | Navigation menu | `Esc` | ☰ MENU |
 
-In an **encounter**: `↑↓` choose, `Enter` select, `Esc` or **LEAVE** to flee.
+**In a battle** (random demon encounter): `↑↓` choose · `Enter` select · `Esc` = RUN.
+- **ATTACK** — basic strike. **SKILL** — EXPLOIT (heavy hit, costs MP) / FIREWALL (heal, costs MP).
+- **TALK** — negotiate; the demon joins your compendium and reveals its section (the peaceful path).
+- **RUN** — always flee. **Win** recruits the demon → opens its section. **Lose** = soft retreat to the entrance (no penalty). Battles are opt-out via the ENCOUNTERS toggle, and READ MODE skips them entirely.
 
 ## HUD toggles
 
 - **📖 READ MODE** — shows all content as a plain scrollable page (no game). The fast path for recruiters.
-- **⚔ ENCOUNTERS** — turn random encounters on/off.
-- **🔊 SFX** — mute/unmute synthesized sound (remembered across visits).
+- **⚔ ENCOUNTERS** — turn random battles on/off.
+- **🔊 SFX** — mute/unmute synthesized sound + ambient BGM (remembered across visits).
 
 ## Run locally
 
