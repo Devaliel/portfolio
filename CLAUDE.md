@@ -21,10 +21,10 @@ A VS Code launch config for this exists at `.claude/launch.json`.
 
 ## Architecture
 
-- **`index.html`** — the single source of truth for all content. Sections in order: hero (+ facts row), `#work` (featured project, `.project-grid` cards, "Earlier projects" `.archive` list), `#experience` (`.timeline`), `#expertise` (`.skills`), `#background` (education, certifications, recognition), `#contact`. Content is static HTML on purpose: the page must stay fully readable with JavaScript disabled and indexable by search engines. Don't move content into JS-rendered templates.
+- **`index.html`** — the single source of truth for site content (the CV in `assets/cv/cv-source.html` mirrors it; update both when content changes). Sections in order: hero (+ facts row), `#work` (featured project, `.project-grid` cards, "Earlier projects" `.archive` list), `#experience` (`.timeline`), `#expertise` (`.skills`), `#background` (education, certifications, recognition), `#contact`. Content is static HTML on purpose: the page must stay fully readable with JavaScript disabled and indexable by search engines. Don't move content into JS-rendered templates.
 - **`css/style.css`** — all colors/fonts are CSS custom properties in `:root`; the dark palette overrides them in a `prefers-color-scheme: dark` block. Breakpoints: 960px, 820px (mobile nav appears), 600px. Includes a print stylesheet.
 - **`js/main.js`** — progressive enhancement only: adds `.js` to `<html>`, mobile nav toggle, header border on scroll, footer year, scroll-spy for the active nav link, and a scroll reveal (`.reveal` / `.is-visible`, skipped under `prefers-reduced-motion`). The reveal styles only apply under `.js`, so nothing is hidden if the script fails.
-- **`assets/`** — `cv/Kennie-Mandolang-CV.pdf`, `img/kennie.jpg` (portrait extracted from the CV), `favicon.svg`, `og.png` (1200×630 link preview).
+- **`assets/`** — `cv/Kennie-Mandolang-CV.pdf` (generated from `cv/cv-source.html`; keep the two in sync and the PDF at two A4 pages), `favicon.svg`, `og.png` (1200×630 link preview). The owner asked for **no photos** on the site or the CV — don't add a portrait back.
 
 ## Content notes
 

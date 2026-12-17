@@ -22,8 +22,7 @@ portfolio/
 ├── css/style.css         # theme (light + automatic dark mode), layout, responsive rules
 ├── js/main.js            # optional enhancements: mobile menu, active nav link, scroll reveal
 ├── assets/
-│   ├── cv/               # downloadable CV (PDF)
-│   ├── img/kennie.jpg    # portrait
+│   ├── cv/               # downloadable CV (PDF) + its HTML source (cv-source.html)
 │   ├── favicon.svg
 │   └── og.png            # 1200×630 link-preview image
 └── *.bak                 # previous versions (see below)
@@ -37,7 +36,13 @@ portfolio/
   the last one stretches to full width automatically.
 - **Colors and fonts** → CSS custom properties at the top of `css/style.css` (`--accent`, `--bg`, `--ink`, …).
   The dark palette is in the `prefers-color-scheme: dark` block right below.
-- **CV** → replace `assets/cv/Kennie-Mandolang-CV.pdf` (keep the file name, or update the links in `index.html`).
+- **CV** → edit `assets/cv/cv-source.html`, then re-print it to `assets/cv/Kennie-Mandolang-CV.pdf` (see below).
+
+## Updating the CV
+
+The CV PDF is generated from `assets/cv/cv-source.html` (A4, two pages). Open it in Chrome, press Ctrl+P,
+choose "Save as PDF", paper size A4, margins "Default", and tick "Background graphics". Save it over
+`assets/cv/Kennie-Mandolang-CV.pdf`. Keep it to two pages.
 
 ## Deploy (free)
 
