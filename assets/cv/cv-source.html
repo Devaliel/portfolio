@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+  Source for assets/cv/Kennie-Mandolang-CV.pdf.
+  Edit this file, then re-print it to A4 PDF (see README.md, "Updating the CV").
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Kennie Mandolang — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 11mm 14mm 11mm; }
+  :root { --ink:#16181d; --soft:#3d4048; --muted:#6b6a66; --rule:#d9d4c9; --accent:#1f3a5f; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font: 8.8pt/1.36 "Inter", Arial, sans-serif; }
+  h1, h2, h3 { margin: 0; font-weight: 500; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+
+  /* header */
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 10pt; border-bottom: 1.5pt solid var(--accent); }
+  .name { font: 500 23pt/1.05 "Newsreader", Georgia, serif; letter-spacing: -.01em; }
+  .name small { font-size: 13pt; color: var(--muted); }
+  .title { margin-top: 4pt; font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .contact { text-align: right; font-size: 8.8pt; line-height: 1.6; color: var(--soft); }
+
+  /* sections */
+  section { margin-top: 10pt; }
+  h2 { font: 500 12.5pt/1.2 "Newsreader", Georgia, serif; color: var(--accent); padding-bottom: 3pt; border-bottom: .6pt solid var(--rule); margin-bottom: 5pt; }
+  .summary { color: var(--soft); }
+
+  .item { margin-top: 6pt; break-inside: avoid; }
+  .item:first-of-type { margin-top: 0; }
+  .item__top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .item h3 { font: 600 9.8pt/1.3 "Inter", Arial, sans-serif; }
+  .item .org { color: var(--accent); font-weight: 500; }
+  .item .when { flex: none; font-size: 8.6pt; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item p.desc { margin-top: 2pt; color: var(--soft); }
+  .bullets { margin-top: 3pt; }
+  .bullets li { position: relative; padding-left: 11pt; margin-top: 1pt; color: var(--soft); }
+  .bullets li::before { content: ""; position: absolute; left: 1pt; top: .68em; width: 5pt; height: .7pt; background: var(--muted); }
+  .stack { margin-top: 2pt; font-size: 8.4pt; color: var(--muted); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 22pt; }
+  .skills dt { font-weight: 600; font-size: 9pt; }
+  .skills dd { margin: 0 0 3pt; color: var(--soft); }
+  .skills { margin: 0; }
+
+  .list li { margin-top: 2pt; break-inside: avoid; }
+  .list strong { font-weight: 600; }
+  .list span { color: var(--muted); }
+
+  .earlier li { display: flex; gap: 10pt; margin-top: 2pt; color: var(--soft); }
+  .earlier li b { font-weight: 500; color: var(--muted); width: 28pt; flex: none; font-variant-numeric: tabular-nums; }
+
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div>
+    <h1 class="name">Kennie Mandolang<small>, S.T.</small></h1>
+    <p class="title">Fullstack Engineer · IT Consultant</p>
+  </div>
+  <div class="contact">
+    Manado, North Sulawesi, Indonesia<br />
+    +62 851-4159-7379 (WhatsApp)<br />
+    <a href="mailto:Mkennie.10@gmail.com">Mkennie.10@gmail.com</a> · <a href="https://github.com/Devaliel">github.com/Devaliel</a>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="summary">
+    Fullstack engineer and IT consultant who designs, builds and runs production systems end to end — the application,
+    the database, and the servers and networks underneath. IT specialist at RSUD Dr. Sam Ratulangi, Tondano since 2022,
+    and an independent IT consultant for hospitals and businesses since 2024. Specialised in hospital information systems and
+    Indonesia's national health integrations, as well as point-of-sale, inventory and payroll systems for businesses.
+  </p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="item">
+    <div class="item__top"><h3>IT Consultant · <span class="org">Independent — hospitals and businesses</span></h3><span class="when">2024 — Present</span></div>
+    <ul class="bullets">
+      <li>Advise clients on their information systems, integrations and infrastructure, and deliver the solution from requirements and architecture through rollout and handover.</li>
+      <li>RSUD Liun Kendage Tahuna (2026): remodelled the hospital's Khanza SIMRS into a web-based system — a Spring Boot API over the existing database, React apps for medical records, casemix and clinical support, and integrations with BPJS Kesehatan (VClaim &amp; Antrean), SATUSEHAT and E-Klaim INA-CBG.</li>
+      <li>Carried out a security review and hardening pass before go-live; set up the production deployment on Linux (systemd, Nginx) with automated database backups.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>IT Specialist · DevOps · Programmer · <span class="org">RSUD Dr. Sam Ratulangi, Tondano</span></h3><span class="when">2022 — Present</span></div>
+    <ul class="bullets">
+      <li>Design, build and maintain the hospital's information systems — patient records, lab results, medication and billing — with clinical and administrative staff.</li>
+      <li>Automate build, test and deployment with Jenkins, Docker and Kubernetes; add monitoring and logging to catch problems early.</li>
+      <li>Run the servers, databases and network the applications depend on, with security controls that protect patient data.</li>
+      <li>2026: built the IT governance portal (planning, procurement, asset inventory, network documentation) and the network floor-plan tool used to plan and track the hospital's LAN upgrade.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>Software Engineer, Freelance · <span class="org">Independent</span></h3><span class="when">2015 — Present</span></div>
+    <ul class="bullets">
+      <li>Deliver web, desktop and mobile software from requirements analysis through deployment and support.</li>
+      <li>Recent work: a multi-branch POS and service system for a gadget repair business, and a POS and management system for an air-conditioning workshop.</li>
+      <li>Plan third-party API usage and costs; evaluate hardware/software interfaces for on-site installations.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>Network Engineer · <span class="org">PT Tri Sula Jaya Bersama</span></h3><span class="when">2017 — 2019</span></div>
+    <ul class="bullets">
+      <li>Designed and integrated LAN and wireless networks; bandwidth management, firewall security, diagnosis and troubleshooting.</li>
+      <li>Field coordinator and network designer for IT infrastructure installations: junior high school computer labs (Tomohon), a smart library (Manado) and a security system for BKKBN Tomohon.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>Physics Laboratory Assistant · <span class="org">De La Salle Catholic University of Manado</span></h3><span class="when">2013 — 2017</span></div>
+    <ul class="bullets">
+      <li>Managed lab inventory and usage; developed the lab's attendance software.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects — 2026</h2>
+
+  <div class="item">
+    <div class="item__top"><h3>Hospital Information System — RSUD Liun Kendage Tahuna</h3><span class="when">IT consulting</span></div>
+    <p class="desc">Web-based remodel of Khanza SIMRS: outpatient, inpatient, emergency, lab, radiology, pharmacy and electronic medical records; BPJS, SATUSEHAT and E-Klaim integrations; live queue boards over WebSocket. 390+ commits.</p>
+    <p class="stack">Java 17 · Spring Boot 3 · MySQL/MariaDB · React · TypeScript · Nginx · Linux</p>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>Gadget Clinic — Multi-branch POS &amp; Service Management</h3><span class="when">Freelance</span></div>
+    <p class="desc">Sales, purchasing and returns, inter-branch stock transfers and stock-taking, serial-number and warranty tracking, repair tickets, cash shifts, payroll, attendance and leave.</p>
+    <p class="stack">PHP 8.3 · Laravel 13 · Filament 5 · MySQL · Tailwind</p>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>IT Governance Portal — UPTIRS, RSUD Dr. Sam Ratulangi</h3><span class="when">Hospital IT</span></div>
+    <p class="desc">Replaced two shared Excel workbooks: work planning, procurement, IT asset inventory, network documentation (VLANs, IP plan, bandwidth) and an uptime-monitoring worker. Self-hosted.</p>
+    <p class="stack">Next.js 16 · TypeScript · Prisma · PostgreSQL · Docker</p>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>TujuhBintang — AC Workshop Management System (v1.0.2)</h3><span class="when">Freelance</span></div>
+    <p class="desc">Role-based POS (owner, cashier, mechanic), multi-mechanic work orders, freon and parts inventory with partial receiving and returns, and sales, inventory and mechanic reports. Runs fully offline.</p>
+    <p class="stack">Next.js · TypeScript · Prisma · MySQL · NextAuth</p>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>Network Floor Plan — RSUD Dr. Sam Ratulangi</h3><span class="when">Hospital IT</span></div>
+    <p class="desc">Interactive LAN floor plans of three floors with every outlet, access point and switch in place; used to plan and track the 2026 network upgrade.</p>
+    <p class="stack">Node.js · Express · JavaScript · SVG</p>
+  </div>
+
+  <div class="item">
+    <div class="item__top"><h3>DSCB — Competitive Team Hub</h3><span class="when">github.com/Devaliel/dscb-website</span></div>
+    <p class="desc">Trading-card-game team site: deck tier list, player profiles, tournament standings and matchups.</p>
+    <p class="stack">Next.js 16 · Tailwind v4 · GSAP · Supabase</p>
+  </div>
+
+  <div class="item">
+    <h3>Earlier projects</h3>
+    <ul class="earlier">
+      <li><b>2025</b>SIMRS web frontend, RSUD Dr. Sam Ratulangi · card-game community web backend (Java)</li>
+      <li><b>2024</b>Staff attendance app, RSUD Dr. Sam Ratulangi</li>
+      <li><b>2023</b>Procurement information system and patient registration (backend &amp; frontend), RSUD Dr. Sam Ratulangi · polyclinic service API (Spring Boot) · RSU Kirana web portal (Vue.js) · Gery Kios POS (Vue.js)</li>
+      <li><b>Earlier</b>Nearest place-of-worship finder, mobile (2020) · AES-encrypted chat, desktop (2018) · academic consultation system, De La Salle University, web (2016) — backend developer</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills grid2">
+    <div><dt>Backend</dt><dd>Java &amp; Spring Boot, PHP &amp; Laravel, Node.js, Python, REST APIs, WebSockets</dd></div>
+    <div><dt>Frontend &amp; mobile</dt><dd>TypeScript, React, Next.js, Vue.js, Tailwind CSS, Filament; Flutter &amp; Dart; Adobe XD</dd></div>
+    <div><dt>Data</dt><dd>MySQL / MariaDB, PostgreSQL, Prisma, database design, data structures &amp; algorithms</dd></div>
+    <div><dt>Infrastructure &amp; DevOps</dt><dd>Linux, Docker, Kubernetes, Jenkins, Nginx, systemd, backups and monitoring</dd></div>
+    <div><dt>Networking &amp; security</dt><dd>LAN/WLAN design, VLANs and IP planning, MikroTik, Cisco Packet Tracer, firewalls, network forensics, security reviews, microcontrollers</dd></div>
+    <div><dt>Healthcare systems</dt><dd>Khanza SIMRS, electronic medical records, BPJS VClaim &amp; Antrean, SATUSEHAT, E-Klaim INA-CBG</dd></div>
+    <div><dt>Languages</dt><dd>Indonesian (native), English (fluent)</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="item__top"><h3>B.Eng. (S.T.) Informatics Engineering · <span class="org">De La Salle Catholic University of Manado</span></h3><span class="when">2013 — 2019</span></div>
+    <ul class="bullets">
+      <li>Vice President, Student Executive Board (BEM), 2015 — 2016; Vice President II, National Catholic University BEM organization, 2015 — 2016</li>
+      <li>Vice President, English Debate Club; member of the Game Development and Network Penetration clubs (2013 — 2017)</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item__top"><h3>Computer &amp; Network Engineering · <span class="org">SMK Kristen 1 Tomohon</span></h3><span class="when">2010 — 2013</span></div>
+    <ul class="bullets">
+      <li>Graduated on the honor roll; Vice President, Student Council (OSIS), 2011 — 2012; Networking (LKS) and English Debate clubs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid2">
+  <div>
+    <h2>Certifications &amp; Training</h2>
+    <ul class="list">
+      <li><strong>MikroTik Certified Network Associate (MTCNA)</strong> <span>· 2015 — 2022</span></li>
+      <li><strong>SIMRS Khanza — Database &amp; Security Administrator</strong> <span>· Yogyakarta, 2021 — 2022</span></li>
+      <li><strong>Khanza ERM Administrator</strong> <span>· Surabaya, 2021 — 2022</span></li>
+      <li><strong>SIMRS Khanza — Accounting</strong> <span>· Bandung, 2021 — 2022</span></li>
+      <li><strong>Network Forensics &amp; Ethical Hacking</strong> <span>· STIKOM Bali, 2016</span></li>
+      <li><strong>Fuzzy Logic Algorithm</strong> <span>· De La Salle Manado, 2016</span></li>
+      <li><strong>Network Basics</strong> <span>· SMK Kristen 1 Tomohon, 2011</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Awards</h2>
+    <ul class="list">
+      <li><strong>1st place, LKS National Networking Competition</strong> <span>· Tomohon region, 2012</span></li>
+      <li><strong>Top 10, National Inter-university Ethical Hacking CTF</strong> <span>· Bali, 2016</span></li>
+      <li><strong>Top 10, National Inter-university English Debate, Kopertis XI</strong> <span>· Makassar, 2014 — 2015</span></li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
