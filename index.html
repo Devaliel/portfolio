@@ -2,157 +2,388 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kennie Mandolang — COMP // darkzill</title>
-  <meta name="description" content="Kennie Mandolang (darkzill) — Fullstack Developer, Database Designer, and Network & Security engineer. An explorable COMP dungeon portfolio." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kennie Mandolang — Fullstack Engineer</title>
+  <meta name="description" content="Kennie Mandolang, S.T. — fullstack engineer in Manado, Indonesia. Builds and runs hospital information systems, business applications and the infrastructure underneath them. Spring Boot, Next.js, Laravel, Linux, networking." />
+  <meta name="author" content="Kennie Mandolang" />
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
 
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Kennie Mandolang — Fullstack Engineer" />
+  <meta property="og:description" content="Hospital information systems, business applications and the infrastructure underneath them." />
+  <meta property="og:image" content="assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kennie Mandolang",
+    "honorificSuffix": "S.T.",
+    "jobTitle": "Fullstack Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Manado", "addressCountry": "ID" },
+    "alumniOf": "De La Salle Catholic University of Manado",
+    "sameAs": ["https://github.com/Devaliel"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== GAME CANVAS (the dungeon) ===== -->
-  <canvas id="gameCanvas" aria-hidden="true"></canvas>
-
-  <!-- ===== HUD ===== -->
-  <div class="hud" id="hud">
-    <div class="hud__left">
-      <span class="hud__brand">COMP // darkzill</span>
-      <span class="hud__room" id="hudRoom">00 // SUMMONING CHAMBER</span>
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Kennie Mandolang, back to top">
+        <span class="brand__mark" aria-hidden="true">KM</span>
+        <span class="brand__name">Kennie Mandolang</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="sr-only">Menu</span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn--small" href="assets/cv/Kennie-Mandolang-CV.pdf" download>Download CV</a>
+      </nav>
     </div>
-    <div class="hud__right">
-      <canvas id="minimapCanvas" class="hud__minimap" width="120" height="92" aria-hidden="true"></canvas>
-      <div class="hud__buttons">
-        <button id="btnReadMode" class="btn-rpg btn-rpg--sm" aria-pressed="false">📖 READ MODE</button>
-        <button id="btnEncounters" class="btn-rpg btn-rpg--sm" aria-pressed="true">⚔ ENCOUNTERS: ON</button>
-        <button id="btnMute" class="btn-rpg btn-rpg--sm" aria-pressed="false">🔊 SFX ON</button>
-        <button id="btnMenu" class="btn-rpg btn-rpg--sm">☰ MENU (ESC)</button>
-      </div>
-    </div>
-  </div>
+  </header>
 
-  <!-- ===== Interact prompt ===== -->
-  <div class="prompt" id="prompt">
-    <span class="prompt__arrow">▶</span> ENTER to inspect <span class="prompt__label"></span>
-  </div>
+  <main id="main">
 
-  <!-- ===== Mobile D-pad (FP: forward/back + turn) ===== -->
-  <div class="dpad" id="dpad" aria-hidden="false">
-    <div>
-      <button class="dpad__btn dpad__up" data-dir="up" aria-label="Step forward">▲</button>
-      <button class="dpad__btn dpad__left" data-dir="left" aria-label="Turn left">↺</button>
-      <button class="dpad__btn dpad__right" data-dir="right" aria-label="Turn right">↻</button>
-      <button class="dpad__btn dpad__down" data-dir="down" aria-label="Step back">▼</button>
-    </div>
-    <button class="dpad__action" id="dpadAction" aria-label="Interact">●</button>
-  </div>
-
-  <!-- ===== TITLE SCREEN ===== -->
-  <div class="title-screen" id="titleScreen">
-    <div class="title-screen__circle" aria-hidden="true">
-      <svg viewBox="0 0 200 200" class="circle-svg">
-        <circle cx="100" cy="100" r="90" class="ring ring--outer" />
-        <circle cx="100" cy="100" r="70" class="ring ring--mid" />
-        <polygon points="100,20 168,150 32,150" class="ring ring--tri" />
-        <circle cx="100" cy="100" r="40" class="ring ring--inner" />
-      </svg>
-    </div>
-    <p class="title-screen__eyebrow">COMP // DEVIL SUMMONER TERMINAL</p>
-    <h1 class="title-screen__name">KENNIE<br />MANDOLANG</h1>
-    <p class="title-screen__subtitle">FULLSTACK ENGINEER · darkzill</p>
-    <button class="title-screen__start" id="titleStart">▶ PRESS START</button>
-    <button class="title-screen__skip" id="titleSkip">or skip to read mode</button>
-    <p class="title-screen__hint">Forward/Back: ↑↓ / WS · Turn: ←→ / AD · Inspect: Enter · Menu: Esc</p>
-  </div>
-
-  <!-- ===== Section panel ===== -->
-  <div class="panel-overlay" id="panelOverlay" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="panel">
-      <div class="panel__header">
-        <span class="panel__eyebrow" id="panelEyebrow">01</span>
-        <div class="panel__heading">
-          <h2 id="panelTitle">ANALYSIS</h2>
-          <p id="panelSub">Subject Profile</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Fullstack Engineer · Manado, Indonesia</p>
+          <h1 class="hero__title">Software and infrastructure for hospitals and growing businesses.</h1>
+          <p class="hero__lead">
+            I'm Kennie Mandolang, S.T. — I design, build and run production systems end to end:
+            the application, the database, and the servers and networks underneath. Since 2022
+            I've been the IT specialist at RSUD Dr.&nbsp;Sam Ratulangi, Tondano, and I take on
+            freelance projects for hospitals and small businesses.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#work">View selected work</a>
+            <a class="btn btn--ghost" href="#contact">Get in touch</a>
+          </div>
+          <p class="availability"><span class="availability__dot" aria-hidden="true"></span>Open to full-time roles and freelance projects</p>
         </div>
-        <button class="panel__close" id="panelClose" aria-label="Close">✕</button>
-      </div>
-      <div class="panel__body" id="panelBody"></div>
-    </div>
-  </div>
-
-  <!-- ===== ESC command menu ===== -->
-  <div class="menu-overlay" id="menuOverlay" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="menu-box">
-      <div class="menu-box__header">
-        <span>COMP // NAVIGATION</span>
-        <button class="panel__close" id="menuClose" aria-label="Close menu">✕</button>
-      </div>
-      <ul class="menu-list" id="menuList"></ul>
-    </div>
-  </div>
-
-  <!-- ===== Random encounter (turn-based battle) ===== -->
-  <div class="enc-overlay" id="encOverlay" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="enc-box">
-      <div class="enc-demon">
-        <span class="enc-demon__glyph" id="encGlyph">☕</span>
-        <div class="enc-demon__id">
-          <h3 id="encName">DEMON</h3>
-          <p id="encEpithet">the Unknown</p>
-          <span class="enc-demon__race" id="encRace">Race</span>
-        </div>
-        <div class="enc-hpbar enc-hpbar--demon">
-          <span class="enc-hpbar__label">HP</span>
-          <div class="enc-hpbar__track"><div class="enc-hpbar__fill" id="encDemonHp"></div></div>
-        </div>
+        <figure class="hero__portrait">
+          <img src="assets/img/kennie.jpg" width="248" height="331" alt="Portrait of Kennie Mandolang" />
+        </figure>
       </div>
 
-      <p class="enc-dialog" id="encDialog">A demon appears!</p>
+      <div class="container">
+        <dl class="facts">
+          <div><dt>Building software since</dt><dd>2015</dd></div>
+          <div><dt>Hospital IT, RSUD Dr. Sam Ratulangi</dt><dd>2022 — now</dd></div>
+          <div><dt>Systems built in 2026</dt><dd>6</dd></div>
+          <div><dt>National health integrations</dt><dd>BPJS · SATUSEHAT · INA-CBG</dd></div>
+        </dl>
+      </div>
+    </section>
 
-      <ul class="enc-menu" id="encMenu"></ul>
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__num">01</p>
+          <h2 class="section__title" id="work-title">Selected work</h2>
+          <p class="section__intro">What I built in 2026. Most client and hospital work is in private repositories — walkthroughs and code samples are available on request.</p>
+        </header>
 
-      <div class="enc-player">
-        <span class="enc-player__name">SUMMONER</span>
-        <div class="enc-hpbar">
-          <span class="enc-hpbar__label">HP</span>
-          <div class="enc-hpbar__track"><div class="enc-hpbar__fill enc-hpbar__fill--hp" id="encPlayerHp"></div></div>
-          <span class="enc-hpbar__num" id="encPlayerHpNum">44/44</span>
+        <!-- Featured -->
+        <article class="project project--featured">
+          <div class="project__meta">
+            <span class="tag tag--accent">Featured · 2026</span>
+            <span class="tag">Private repository</span>
+          </div>
+          <h3 class="project__title">Hospital Information System — RSUD Liun Kendage Tahuna</h3>
+          <p class="project__summary">
+            A web-based remodel of the Khanza SIMRS for a regional public hospital. A Spring Boot API sits
+            as a bridging layer over the hospital's existing Khanza database — without altering its schema —
+            and powers four focused web apps for clinical, billing and integration staff.
+          </p>
+          <div class="project__cols">
+            <ul class="checklist">
+              <li>Outpatient, inpatient and emergency (IGD/triage) workflows, plus lab, radiology, pharmacy and electronic medical records</li>
+              <li>Integrations with <strong>BPJS Kesehatan</strong> (VClaim &amp; Antrean, HMAC-signed), <strong>SATUSEHAT</strong> and <strong>E-Klaim INA-CBG</strong> for casemix</li>
+              <li>Live queue boards over WebSocket (STOMP/SockJS)</li>
+            </ul>
+            <ul class="checklist">
+              <li>Separate React + TypeScript apps for the medical record, integration control centre, casemix and clinical support units</li>
+              <li>Production rollout on Linux: systemd services, Nginx, scripted deploys and automated database backups</li>
+              <li>Full security review and hardening before go-live; 390+ commits</li>
+            </ul>
+          </div>
+          <ul class="stack" aria-label="Technology">
+            <li>Java 17</li><li>Spring Boot 3</li><li>MySQL / MariaDB</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Nginx</li><li>Linux</li>
+          </ul>
+        </article>
+
+        <div class="project-grid">
+          <article class="project">
+            <div class="project__meta"><span class="tag">2026</span><span class="tag">Private repository</span></div>
+            <h3 class="project__title">Gadget Clinic — Multi-branch POS &amp; Service Management</h3>
+            <p class="project__summary">Back-office and point of sale for a gadget repair business with several branches: sales, purchasing and returns, inter-branch stock transfers and stock-taking, serial-number and warranty tracking, repair tickets with a full status history, cash shifts, payroll, attendance and leave.</p>
+            <ul class="stack" aria-label="Technology"><li>PHP 8.3</li><li>Laravel 13</li><li>Filament 5</li><li>MySQL</li><li>Tailwind</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project__meta"><span class="tag">2026</span><span class="tag">Private repository</span></div>
+            <h3 class="project__title">IT Governance Portal — UPTIRS, RSUD Dr. Sam Ratulangi</h3>
+            <p class="project__summary">Internal portal for the hospital IT unit that replaced two shared Excel workbooks: work planning, procurement tracking, IT asset inventory and network documentation (VLANs, IP plan, bandwidth). A background worker monitors device uptime. Self-hosted inside the hospital network.</p>
+            <ul class="stack" aria-label="Technology"><li>Next.js 16</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project__meta"><span class="tag">2026 · v1.0.2</span><span class="tag">Private repository</span></div>
+            <h3 class="project__title">TujuhBintang — AC Workshop Management System</h3>
+            <p class="project__summary">Point of sale and operations for an air-conditioning workshop: role-based access (owner, cashier, mechanic), multi-mechanic work orders, freon and parts inventory with partial receiving and returns, and sales, inventory and mechanic-performance reports. Runs fully offline on the shop's own PC.</p>
+            <ul class="stack" aria-label="Technology"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>MySQL</li><li>NextAuth</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project__meta"><span class="tag">2026</span><span class="tag">Private repository</span></div>
+            <h3 class="project__title">Network Floor Plan — RSUD Dr. Sam Ratulangi</h3>
+            <p class="project__summary">Interactive LAN floor plans for three hospital floors, traced from the building's working drawings, with every data outlet, access point and switch at its real position. Used to plan the 2026 network upgrade and to track installation progress on site.</p>
+            <ul class="stack" aria-label="Technology"><li>Node.js</li><li>Express</li><li>JavaScript</li><li>SVG</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project__meta"><span class="tag">2026</span><a class="tag tag--link" href="https://github.com/Devaliel/dscb-website" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+            <h3 class="project__title">DSCB — Competitive Team Hub</h3>
+            <p class="project__summary">Website for a competitive trading-card-game team in North Sulawesi: deck tier list, player profiles, tournament standings and a deck-versus-deck matchup grid, built to host for free on Vercel and Supabase.</p>
+            <ul class="stack" aria-label="Technology"><li>Next.js 16</li><li>Tailwind v4</li><li>GSAP</li><li>Supabase</li></ul>
+          </article>
         </div>
-        <div class="enc-hpbar">
-          <span class="enc-hpbar__label">MP</span>
-          <div class="enc-hpbar__track"><div class="enc-hpbar__fill enc-hpbar__fill--mp" id="encPlayerMp"></div></div>
-          <span class="enc-hpbar__num" id="encPlayerMpNum">14/14</span>
+
+        <h3 class="subhead">Earlier projects</h3>
+        <ul class="archive">
+          <li>
+            <span class="archive__year">2025</span>
+            <span class="archive__name">SIMRS web frontend — RSUD Dr. Sam Ratulangi</span>
+            <span class="archive__stack">Frontend</span>
+            <a class="archive__link" href="https://github.com/RSUD-Dr-Sam-Ratulangi/FE-SIMRS-RS-SAMRAT" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2025</span>
+            <span class="archive__name">Card-game community web — backend</span>
+            <span class="archive__stack">Java · REST API</span>
+            <a class="archive__link" href="https://github.com/Devaliel/beckend-web-ygo-mdo" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2024</span>
+            <span class="archive__name">Staff attendance app — RSUD Dr. Sam Ratulangi</span>
+            <span class="archive__stack">JavaScript · Web</span>
+            <a class="archive__link" href="https://github.com/RSUD-Dr-Sam-Ratulangi/AplikasiAbsensiRSUDSAMRAT" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2023</span>
+            <span class="archive__name">Goods &amp; services procurement system — RSUD Dr. Sam Ratulangi</span>
+            <span class="archive__stack">Java · System design</span>
+            <a class="archive__link" href="https://github.com/RSUD-Dr-Sam-Ratulangi/SistemInformasiPengadaanRsudSamrat" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2023</span>
+            <span class="archive__name">Patient registration — backend &amp; frontend</span>
+            <span class="archive__stack">Java · JavaScript</span>
+            <a class="archive__link" href="https://github.com/RSUD-Dr-Sam-Ratulangi/BeckEndPendaftaranTesting" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2023</span>
+            <span class="archive__name">Polyclinic service API</span>
+            <span class="archive__stack">Spring Boot</span>
+            <a class="archive__link" href="https://github.com/Devaliel/PoliSpringBeckend" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2023</span>
+            <span class="archive__name">RSU Kirana web portal</span>
+            <span class="archive__stack">Vue.js</span>
+            <a class="archive__link" href="https://github.com/Devaliel/FrontEndWeb-RSUKirana" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+          <li>
+            <span class="archive__year">2023</span>
+            <span class="archive__name">Gery Kios — kiosk point of sale</span>
+            <span class="archive__stack">Vue.js</span>
+            <a class="archive__link" href="https://github.com/Devaliel/vue_gery_kios" target="_blank" rel="noopener">Code ↗</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--alt" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__num">02</p>
+          <h2 class="section__title" id="exp-title">Experience</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="role">
+            <p class="role__dates">2022 — Present</p>
+            <div>
+              <h3 class="role__title">IT Specialist · DevOps · Programmer</h3>
+              <p class="role__org">RSUD Dr. Sam Ratulangi, Tondano</p>
+              <ul class="role__points">
+                <li>Design, build and maintain the hospital's information systems — patient records, lab results, medication and billing — in close collaboration with clinical and administrative staff.</li>
+                <li>Automate build, test and deployment with Jenkins, Docker and Kubernetes; add monitoring and logging to catch problems before users do.</li>
+                <li>Run the servers, databases and network the applications depend on, with security controls that protect patient data.</li>
+                <li>In 2026, built the IT governance portal and the network floor-plan tool used to plan and track the hospital's LAN upgrade.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role__dates">2015 — Present</p>
+            <div>
+              <h3 class="role__title">Software Engineer, Freelance</h3>
+              <p class="role__org">Independent</p>
+              <ul class="role__points">
+                <li>Deliver web, desktop and mobile software from requirements through deployment and support.</li>
+                <li>Recent work includes a hospital information system with national health-insurance integrations, a multi-branch repair-shop POS and a workshop management system.</li>
+                <li>Plan third-party API usage and costs, and evaluate hardware/software interfaces for on-site installations.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role__dates">2017 — 2019</p>
+            <div>
+              <h3 class="role__title">Network Engineer</h3>
+              <p class="role__org">PT Tri Sula Jaya Bersama</p>
+              <ul class="role__points">
+                <li>Designed and integrated LAN and wireless networks; bandwidth management, firewalling, diagnosis and troubleshooting.</li>
+                <li>Field coordinator and network designer for IT infrastructure installations at schools, a public library and a government office.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role__dates">2013 — 2017</p>
+            <div>
+              <h3 class="role__title">Physics Laboratory Assistant</h3>
+              <p class="role__org">De La Salle Catholic University of Manado</p>
+              <ul class="role__points">
+                <li>Managed lab inventory and scheduling; built the lab's attendance software.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ EXPERTISE ============ -->
+    <section class="section" id="expertise" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__num">03</p>
+          <h2 class="section__title" id="skills-title">Expertise</h2>
+        </header>
+
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <p>Java &amp; Spring Boot, PHP &amp; Laravel, Node.js, Python, REST APIs, WebSockets</p>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <p>TypeScript, React, Next.js, Vue.js, Tailwind CSS, Filament; Flutter &amp; Dart for mobile</p>
+          </div>
+          <div class="skill-group">
+            <h3>Data</h3>
+            <p>MySQL / MariaDB, PostgreSQL, Prisma, schema design, working safely on top of legacy schemas</p>
+          </div>
+          <div class="skill-group">
+            <h3>Infrastructure &amp; DevOps</h3>
+            <p>Linux servers, Docker, Kubernetes, Jenkins, Nginx, systemd, backups and monitoring</p>
+          </div>
+          <div class="skill-group">
+            <h3>Networking &amp; Security</h3>
+            <p>LAN/WLAN design, VLANs and IP planning, MikroTik, Cisco, firewalls, network forensics, security reviews</p>
+          </div>
+          <div class="skill-group">
+            <h3>Healthcare systems</h3>
+            <p>Khanza SIMRS, electronic medical records, BPJS VClaim &amp; Antrean, SATUSEHAT, E-Klaim INA-CBG</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <p class="enc-hint">↑↓ choose · Enter select · Esc = RUN</p>
+    <!-- ============ BACKGROUND ============ -->
+    <section class="section section--alt" id="background" aria-labelledby="bg-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__num">04</p>
+          <h2 class="section__title" id="bg-title">Education &amp; credentials</h2>
+        </header>
+
+        <div class="background">
+          <div>
+            <h3 class="subhead subhead--flush">Education</h3>
+            <ul class="plain-list">
+              <li><strong>B.Eng. (S.T.) Informatics Engineering</strong><span>De La Salle Catholic University of Manado · 2013 — 2019</span><span>Vice President, Student Executive Board (2015 — 2016)</span></li>
+              <li><strong>Computer &amp; Network Engineering</strong><span>SMK Kristen 1 Tomohon · 2010 — 2013 · Honor roll</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="subhead subhead--flush">Certifications &amp; training</h3>
+            <ul class="plain-list">
+              <li><strong>MikroTik Certified Network Associate (MTCNA)</strong></li>
+              <li><strong>SIMRS Khanza — Database &amp; Security Administrator</strong><span>Yogyakarta · 2021 — 2022</span></li>
+              <li><strong>Khanza ERM Administrator</strong><span>Surabaya · 2021 — 2022</span></li>
+              <li><strong>Network Forensics &amp; Ethical Hacking</strong><span>STIKOM Bali · 2016</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="subhead subhead--flush">Recognition</h3>
+            <ul class="plain-list">
+              <li><strong>1st place, LKS Networking Competition</strong><span>Tomohon region · 2012</span></li>
+              <li><strong>Top 10, national inter-university CTF (ethical hacking)</strong><span>Bali · 2016</span></li>
+              <li><strong>Top 10, national English debate, Kopertis XI</strong><span>Makassar · 2014 — 2015</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div>
+          <p class="section__num">05</p>
+          <h2 class="section__title contact__title" id="contact-title">Let's work together.</h2>
+          <p class="contact__lead">I'm open to full-time fullstack, backend and infrastructure roles, and to freelance projects. The fastest way to reach me is by email or WhatsApp — I usually reply within a day.</p>
+          <a class="btn" href="mailto:Mkennie.10@gmail.com">Email me</a>
+        </div>
+        <dl class="contact__list">
+          <div><dt>Email</dt><dd><a href="mailto:Mkennie.10@gmail.com">Mkennie.10@gmail.com</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281355758016" target="_blank" rel="noopener">+62 813-5575-8016</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/Devaliel" target="_blank" rel="noopener">github.com/Devaliel</a></dd></div>
+          <div><dt>Location</dt><dd>Manado, North Sulawesi, Indonesia</dd></div>
+          <div><dt>Résumé</dt><dd><a href="assets/cv/Kennie-Mandolang-CV.pdf" download>Download CV (PDF)</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="year">2026</span> Kennie Mandolang, S.T.</p>
+      <a href="#top">Back to top ↑</a>
     </div>
-  </div>
+  </footer>
 
-  <!-- ===== Read mode (full content, accessible path) ===== -->
-  <div class="read-overlay" id="readModeOverlay" aria-hidden="true">
-    <div class="read-overlay__inner">
-      <header class="read-hero">
-        <p class="read-hero__eyebrow">COMP // DEVIL SUMMONER TERMINAL</p>
-        <h1>Kennie Mandolang <span>, S.T</span></h1>
-        <p class="read-hero__role">Fullstack Developer · Database Designer · Network &amp; Security Engineer</p>
-      </header>
-      <div id="readModeContent"></div>
-      <footer class="read-footer">
-        <p>Designed &amp; built by Kennie Mandolang · <span>darkzill</span></p>
-      </footer>
-    </div>
-  </div>
-
-  <script src="js/data.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/world.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/encounter.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
